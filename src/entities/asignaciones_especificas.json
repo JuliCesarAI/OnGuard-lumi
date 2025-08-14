@@ -1,0 +1,60 @@
+
+{
+  "name": "asignaciones_especificas",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["medicoId", "tipoMedico", "fecha", "tipoAsignacion", "createdAt"],
+        "properties": {
+          "medicoId": {
+            "bsonType": "string",
+            "description": "ID del médico asignado"
+          },
+          "tipoMedico": {
+            "bsonType": "string",
+            "enum": ["especialista", "residente"],
+            "description": "Tipo de médico"
+          },
+          "fecha": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de la guardia asignada ISO 8601"
+          },
+          "tipoAsignacion": {
+            "bsonType": "string",
+            "enum": ["puntual", "manual", "estancia"],
+            "description": "Tipo de asignación específica"
+          },
+          "observaciones": {
+            "bsonType": "string",
+            "description": "Observaciones de la asignación"
+          },
+          "prioridad": {
+            "bsonType": "int",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Prioridad de la asignación (1=alta, 5=baja)"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Usuario que creó el registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de creación ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de actualización ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

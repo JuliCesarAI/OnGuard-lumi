@@ -1,0 +1,64 @@
+
+{
+  "name": "guardias_generadas",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["fecha", "especialistaId", "residenteId", "mes", "ano", "createdAt"],
+        "properties": {
+          "fecha": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de la guardia ISO 8601"
+          },
+          "especialistaId": {
+            "bsonType": "string",
+            "description": "ID del especialista asignado"
+          },
+          "residenteId": {
+            "bsonType": "string",
+            "description": "ID del residente asignado"
+          },
+          "tipoGuardia": {
+            "bsonType": "string",
+            "enum": ["normal", "estancia"],
+            "description": "Tipo de guardia"
+          },
+          "mes": {
+            "bsonType": "int",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Mes de la guardia"
+          },
+          "ano": {
+            "bsonType": "int",
+            "minimum": 2025,
+            "description": "Año de la guardia"
+          },
+          "observaciones": {
+            "bsonType": "string",
+            "description": "Observaciones de la guardia"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Usuario que creó el registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de creación ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de actualización ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

@@ -1,0 +1,59 @@
+
+{
+  "name": "indisponibilidades",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["medicoId", "tipoMedico", "fechaInicio", "fechaFin", "motivo", "createdAt"],
+        "properties": {
+          "medicoId": {
+            "bsonType": "string",
+            "description": "ID del médico (especialista o residente)"
+          },
+          "tipoMedico": {
+            "bsonType": "string",
+            "enum": ["especialista", "residente"],
+            "description": "Tipo de médico"
+          },
+          "fechaInicio": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha inicio de indisponibilidad ISO 8601"
+          },
+          "fechaFin": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha fin de indisponibilidad ISO 8601"
+          },
+          "motivo": {
+            "bsonType": "string",
+            "enum": ["vacaciones", "baja_medica", "formacion", "congreso", "personal", "otros"],
+            "description": "Motivo de la indisponibilidad"
+          },
+          "observaciones": {
+            "bsonType": "string",
+            "description": "Observaciones adicionales"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Usuario que creó el registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de creación ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Fecha de actualización ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
